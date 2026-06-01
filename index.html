@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Screenshot — Create beautiful code snippets</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" id="hljs-theme">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <main class="app">
+        <header class="hero">
+            <div class="hero__logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+            </div>
+            <div class="hero__text">
+                <h1>Code Screenshot</h1>
+                <p>Create beautiful code snippets for social media</p>
+            </div>
+        </header>
+
+        <section class="toolbar" aria-label="Editor controls">
+            <div class="toolbar__field">
+                <label for="language">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    Language
+                </label>
+                <div class="select-wrapper">
+                    <select id="language">
+                        <option value="javascript">JavaScript</option>
+                        <option value="typescript">TypeScript</option>
+                        <option value="python">Python</option>
+                        <option value="java">Java</option>
+                        <option value="csharp">C#</option>
+                        <option value="cpp">C++</option>
+                        <option value="go">Go</option>
+                        <option value="rust">Rust</option>
+                        <option value="php">PHP</option>
+                        <option value="ruby">Ruby</option>
+                        <option value="swift">Swift</option>
+                        <option value="kotlin">Kotlin</option>
+                        <option value="xml">HTML</option>
+                        <option value="css">CSS</option>
+                        <option value="sql">SQL</option>
+                        <option value="bash">Bash</option>
+                        <option value="json">JSON</option>
+                        <option value="yaml">YAML</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="toolbar__field">
+                <label for="theme">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.672 0-.43-.18-.824-.477-1.108-.293-.29-.473-.685-.473-1.113 0-.926.746-1.672 1.672-1.672H16a6 6 0 0 0 6-6c0-4.97-4.5-9-10-9z"/></svg>
+                    Theme
+                </label>
+                <div class="select-wrapper">
+                    <select id="theme">
+                        <option value="atom-one-dark">Atom One Dark</option>
+                        <option value="github-dark">GitHub Dark</option>
+                        <option value="monokai">Monokai</option>
+                        <option value="dracula">Dracula</option>
+                        <option value="nord">Nord</option>
+                        <option value="vs2015">VS 2015</option>
+                        <option value="custom">Custom…</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="toolbar__field toolbar__field--custom" id="customThemeField" hidden>
+                <label for="customBase">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+                    Base theme
+                </label>
+                <div class="select-wrapper">
+                    <select id="customBase">
+                        <option value="atom-one-dark">Atom One Dark</option>
+                        <option value="github-dark">GitHub Dark</option>
+                        <option value="monokai">Monokai</option>
+                        <option value="dracula">Dracula</option>
+                        <option value="nord">Nord</option>
+                        <option value="vs2015">VS 2015</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="toolbar__field toolbar__field--bg">
+                <div class="toolbar__field-head">
+                    <label>
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.06 11.9l8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>
+                        Background
+                    </label>
+                    <div class="bg-toggle" role="tablist" aria-label="Background type">
+                        <button type="button" class="bg-toggle__btn is-active" data-mode="solid" role="tab" aria-selected="true">Solid</button>
+                        <button type="button" class="bg-toggle__btn" data-mode="gradient" role="tab" aria-selected="false">Gradient</button>
+                    </div>
+                </div>
+                <div class="bg-controls" id="bgControlsSolid">
+                    <label class="color-swatch" aria-label="Pick background color">
+                        <input type="color" id="bgColor" value="#74a7fe">
+                        <span class="color-swatch__preview" id="bgSwatch"></span>
+                    </label>
+                    <input type="text" id="bgHex" value="#74a7fe" maxlength="7" spellcheck="false" class="hex-input">
+                </div>
+                <div class="bg-controls bg-controls--gradient" id="bgControlsGradient" hidden>
+                    <label class="color-swatch" aria-label="Pick gradient start color">
+                        <input type="color" id="gradColor1" value="#74a7fe">
+                        <span class="color-swatch__preview" id="gradSwatch1"></span>
+                    </label>
+                    <label class="color-swatch" aria-label="Pick gradient end color">
+                        <input type="color" id="gradColor2" value="#ec4899">
+                        <span class="color-swatch__preview" id="gradSwatch2"></span>
+                    </label>
+                    <div class="select-wrapper select-wrapper--angle">
+                        <select id="gradAngle" aria-label="Gradient angle">
+                            <option value="0">↑ 0°</option>
+                            <option value="45">↗ 45°</option>
+                            <option value="90">→ 90°</option>
+                            <option value="135" selected>↘ 135°</option>
+                            <option value="180">↓ 180°</option>
+                            <option value="225">↙ 225°</option>
+                            <option value="270">← 270°</option>
+                            <option value="315">↖ 315°</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="toolbar__field toolbar__field--editor-bg" id="editorBgField" hidden>
+                <label>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+                    Editor BG
+                </label>
+                <div class="bg-controls">
+                    <label class="color-swatch" aria-label="Pick editor background color">
+                        <input type="color" id="editorBgColor" value="#282c34">
+                        <span class="color-swatch__preview" id="editorBgSwatch"></span>
+                    </label>
+                    <input type="text" id="editorBgHex" value="#282c34" maxlength="7" spellcheck="false" class="hex-input">
+                </div>
+            </div>
+
+            <div class="toolbar__field toolbar__field--title">
+                <div class="toolbar__field-head">
+                    <label>
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+                        Title
+                    </label>
+                    <div class="bg-toggle" role="tablist" aria-label="Title color mode">
+                        <button type="button" class="bg-toggle__btn is-active" data-title-mode="auto" role="tab" aria-selected="true">Auto</button>
+                        <button type="button" class="bg-toggle__btn" data-title-mode="manual" role="tab" aria-selected="false">Manual</button>
+                    </div>
+                </div>
+                <div class="bg-controls" id="titleControls">
+                    <label class="color-swatch" aria-label="Title color">
+                        <input type="color" id="titleColor" value="#abb2bf" disabled>
+                        <span class="color-swatch__preview" id="titleSwatch"></span>
+                    </label>
+                    <input type="text" id="titleHex" value="#abb2bf" maxlength="7" spellcheck="false" class="hex-input" disabled>
+                </div>
+            </div>
+
+            <div class="toolbar__field">
+                <label for="padding">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                    Padding
+                </label>
+                <div class="select-wrapper">
+                    <select id="padding">
+                        <option value="none">None</option>
+                        <option value="small">Small</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="large">Large</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="toolbar__field">
+                <label for="filename">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    Filename
+                </label>
+                <input type="text" id="filename" value="addItem.js" class="text-input" spellcheck="false">
+            </div>
+
+            <button class="btn btn--reset" id="resetBtn" type="button" title="Reset to defaults">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+                Reset
+            </button>
+
+            <button class="btn btn--export" id="exportBtn" type="button">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export
+            </button>
+        </section>
+
+        <section class="preview" id="previewWrap">
+            <div class="preview__frame" id="previewFrame">
+                <div class="window" id="window">
+                    <div class="window__header">
+                        <div class="window__dots">
+                            <span class="dot dot--red"></span>
+                            <span class="dot dot--yellow"></span>
+                            <span class="dot dot--green"></span>
+                        </div>
+                        <span class="window__filename" id="windowFilename">addItem.js</span>
+                        <span class="window__spacer"></span>
+                    </div>
+                    <pre class="window__code"><code id="codeBlock" class="language-javascript" contenteditable="true" spellcheck="false">function greet(name) {
+    const message = `Hello, ${name}!`;
+    console.log(message);
+    return message;
+}
+
+// Example usage
+greet("World");</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Perfect for LinkedIn, Twitter, and Dev.to</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
